@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Keynote Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0D0F14;
+    --panel:#171A21;
+    --panel-2:#20242E;
+    --line:#2A2F3A;
+    --coral:#FF6B4A;
+    --gold:#FFC857;
+    --mint:#6EE7C8;
+    --sky:#5EC2FF;
+    --violet:#B79CFF;
+    --rose:#FF7FB0;
+    --lime:#C4F24B;
+    --teal:#2DD4BF;
+    --paper:#F5F3ED;
+    --fog:#8B8F9C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    padding:64px 0 120px;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 48px;}
+  .kicker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--coral);
+    margin:0 0 12px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:52px;
+    line-height:1.05;
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .sub{color:var(--fog);font-size:17px;margin:0 0 64px;max-width:640px;}
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:26px;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 12px;
+    color:var(--fog);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    font-size:12px;
+  }
+  .section-desc{color:var(--fog);font-size:14px;margin:0 0 28px;max-width:680px;line-height:1.6;}
+  section{margin-bottom:88px;}
+  .divider{height:1px;background:var(--line);margin-bottom:88px;}
+  .sub-block{margin-bottom:40px;}
+
+  /* palette */
+  .swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);}
+  .swatch-color{height:72px;}
+  .swatch-body{padding:12px 14px;}
+  .swatch-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;margin:0 0 2px;}
+  .swatch-hex{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);margin:0 0 6px;}
+  .swatch-use{font-size:11px;color:var(--fog);line-height:1.5;margin:0;}
+
+  /* ramps */
+  .ramp-row{margin-bottom:18px;}
+  .ramp-title{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--paper);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .ramp-title .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .ramp-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+  .ramp-stop{border-radius:8px;height:56px;position:relative;border:1px solid var(--line);}
+  .ramp-stop span{position:absolute;bottom:6px;left:8px;font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(0,0,0,0.55);}
+  .ramp-stop.dark span{color:rgba(255,255,255,0.65);}
+
+  /* gradients */
+  .gradient-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .gradient-swatch{border-radius:12px;height:100px;border:1px solid var(--line);position:relative;}
+  .gradient-label{position:absolute;bottom:10px;left:12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.85);}
+
+  /* type */
+  .type-row{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:baseline;}
+  .type-row:last-child{border-bottom:1px solid var(--line);}
+  .type-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);text-transform:uppercase;letter-spacing:0.08em;}
+  .type-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);margin-top:6px;}
+  .t-display{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-0.01em;}
+  .t-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;line-height:1.1;}
+  .t-sub{font-family:'Inter',sans-serif;font-weight:600;font-size:20px;color:var(--paper);}
+  .t-body{font-family:'Inter',sans-serif;font-weight:400;font-size:17px;color:var(--paper);}
+  .t-data{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;letter-spacing:0.03em;color:var(--mint);}
+
+  /* grid spec */
+  .frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .frame .margin{
+    position:absolute;top:9%;left:6.25%;right:6.25%;bottom:9%;
+    border:1px dashed var(--coral);
+  }
+  .frame .cols{position:absolute;top:9%;left:6.25%;right:6.25%;bottom:9%;display:grid;grid-template-columns:repeat(12,1fr);gap:1.5%;}
+  .frame .cols div{background:#6EE7C833;border-radius:2px;}
+  .frame .label{position:absolute;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);}
+
+  /* stick figures */
+  .figures{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .fig-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 10px 10px;text-align:center;}
+  .fig-card svg{width:56px;height:72px;}
+  .fig-name{font-size:11px;color:var(--fog);margin-top:6px;font-family:'JetBrains Mono',monospace;}
+  .construction{display:flex;gap:32px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 32px;margin-bottom:24px;}
+  .construction svg{width:100px;height:130px;flex-shrink:0;}
+  .rules{font-size:14px;color:var(--fog);line-height:1.9;margin:0;padding-left:18px;}
+  .rules b{color:var(--paper);font-weight:600;}
+
+  /* chart */
+  .chart-example{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:32px;}
+  .chart-caption{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);text-transform:uppercase;letter-spacing:0.08em;margin-top:16px;}
+
+  /* templates */
+  .templates{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .tpl{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .tpl-canvas{aspect-ratio:16/9;position:relative;padding:7% 6%;}
+  .tpl-name{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fog);text-transform:uppercase;letter-spacing:0.08em;padding:10px 14px;border-top:1px solid var(--line);}
+  .tpl-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--coral);text-transform:uppercase;letter-spacing:0.1em;}
+  .tpl-headline{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--paper);}
+  .tpl-body{font-family:'Inter',sans-serif;color:var(--fog);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Design system — v2</p>
+  <h1>Keynote slides,<br>built for the back row</h1>
+  <p class="sub">A dark-stage system for conference talks: high-contrast on projectors, a recurring stick-figure narrator to carry the audience through data, and a type scale built to be read from thirty feet away.</p>
+
+  <section>
+    <h2>Color</h2>
+    <p class="section-desc">A wide accent range so charts with many categories don't run out of distinct colors, plus tonal ramps for each accent so you have tints for backgrounds/highlights and shades for depth — not just the one saturated hue.</p>
+
+    <div class="sub-block">
+      <h3>Core neutrals</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#0D0F14"></div><div class="swatch-body"><p class="swatch-name">Void</p><p class="swatch-hex">#0D0F14</p><p class="swatch-use">Base background, every slide.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#171A21"></div><div class="swatch-body"><p class="swatch-name">Panel</p><p class="swatch-hex">#171A21</p><p class="swatch-use">Cards, chart backgrounds.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F5F3ED"></div><div class="swatch-body"><p class="swatch-name">Paper</p><p class="swatch-hex">#F5F3ED</p><p class="swatch-use">Primary text, off-white.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8B8F9C"></div><div class="swatch-body"><p class="swatch-name">Fog</p><p class="swatch-hex">#8B8F9C</p><p class="swatch-use">Muted text, captions, axis labels.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>Accent hues — 8 total</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#FF6B4A"></div><div class="swatch-body"><p class="swatch-name">Coral</p><p class="swatch-hex">#FF6B4A</p><p class="swatch-use">Primary thread of the talk.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFC857"></div><div class="swatch-body"><p class="swatch-name">Gold</p><p class="swatch-hex">#FFC857</p><p class="swatch-use">Callouts, warnings, "look here".</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#6EE7C8"></div><div class="swatch-body"><p class="swatch-name">Mint</p><p class="swatch-hex">#6EE7C8</p><p class="swatch-use">Positive comparison, growth.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#5EC2FF"></div><div class="swatch-body"><p class="swatch-name">Sky</p><p class="swatch-hex">#5EC2FF</p><p class="swatch-use">Informational, neutral series.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B79CFF"></div><div class="swatch-body"><p class="swatch-name">Violet</p><p class="swatch-hex">#B79CFF</p><p class="swatch-use">Secondary category, product B.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FF7FB0"></div><div class="swatch-body"><p class="swatch-name">Rose</p><p class="swatch-hex">#FF7FB0</p><p class="swatch-use">Highlight, audience segment.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C4F24B"></div><div class="swatch-body"><p class="swatch-name">Lime</p><p class="swatch-hex">#C4F24B</p><p class="swatch-use">Sharp accent, small emphasis.</p></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2DD4BF"></div><div class="swatch-body"><p class="swatch-name">Teal</p><p class="swatch-hex">#2DD4BF</p><p class="swatch-use">Cool counterpart to coral.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>Tonal ramps</h3>
+      <p class="section-desc" style="margin-bottom:16px;">Each accent gets five stops — light tint for fills and hover states, base for primary use, deep shade for backgrounds tinted with that color.</p>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#FF6B4A"></span>Coral</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#FFE4DA;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#FFA98C;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#FF6B4A;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#B84424;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#4A1B0C;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#FFC857"></span>Gold</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#FFF2D6;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#FFDD94;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#FFC857;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#B8862A;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#4A320D;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#6EE7C8"></span>Mint</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#DFF8EF;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#A0F0D8;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#6EE7C8;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#2FA383;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#0D3E32;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#5EC2FF"></span>Sky</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#DCF0FF;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#9AD9FF;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#5EC2FF;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#2A83B8;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#0E3247;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#B79CFF"></span>Violet</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#EFE9FF;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#D2C0FF;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#B79CFF;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#7C5FCC;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#2E2352;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#FF7FB0"></span>Rose</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#FFE3EF;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#FFB0D0;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#FF7FB0;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#C24A80;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#4A1B30;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#C4F24B"></span>Lime</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#F2FCD9;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#DDF798;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#C4F24B;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#8AAE2A;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#33420D;"><span>900</span></div>
+        </div>
+      </div>
+
+      <div class="ramp-row"><div class="ramp-title"><span class="dot" style="background:#2DD4BF"></span>Teal</div>
+        <div class="ramp-strip">
+          <div class="ramp-stop" style="background:#D6FBF5;"><span>100</span></div>
+          <div class="ramp-stop" style="background:#85EEDD;"><span>300</span></div>
+          <div class="ramp-stop" style="background:#2DD4BF;"><span>500 · base</span></div>
+          <div class="ramp-stop dark" style="background:#1B9A8B;"><span>700</span></div>
+          <div class="ramp-stop dark" style="background:#0A3833;"><span>900</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3>Signature gradients</h3>
+      <p class="section-desc" style="margin-bottom:16px;">Smooth two-color washes for section-divider backgrounds, chart area fills, or a subtle glow behind a big number. Use at low opacity over Void — never as a full-bleed loud background.</p>
+      <div class="gradient-grid">
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#FF6B4A,#FFC857);"><span class="gradient-label">coral → gold</span></div>
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#6EE7C8,#5EC2FF);"><span class="gradient-label">mint → sky</span></div>
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#B79CFF,#FF7FB0);"><span class="gradient-label">violet → rose</span></div>
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#2DD4BF,#C4F24B);"><span class="gradient-label">teal → lime</span></div>
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#0D0F14,#FF6B4A);"><span class="gradient-label">void → coral</span></div>
+        <div class="gradient-swatch" style="background:linear-gradient(135deg,#0D0F14,#5EC2FF);"><span class="gradient-label">void → sky</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>Type</h2>
+    <p class="section-desc">Two families, no serifs. Space Grotesk carries personality on headlines. Inter stays quiet for body copy. JetBrains Mono is reserved for anything numeric — it signals "this is data" the moment it appears.</p>
+    <div class="type-row"><div class="type-label">Display</div><div><div class="t-display">Talk title</div><div class="type-meta">Space Grotesk / 700 / 56px — title slide only</div></div></div>
+    <div class="type-row"><div class="type-label">Slide title</div><div><div class="t-title">Section headline</div><div class="type-meta">Space Grotesk / 700 / 34px</div></div></div>
+    <div class="type-row"><div class="type-label">Subhead</div><div><div class="t-sub">Supporting line under a headline</div><div class="type-meta">Inter / 600 / 20px</div></div></div>
+    <div class="type-row"><div class="type-label">Body</div><div><div class="t-body">Body copy for bullet points and captions.</div><div class="type-meta">Inter / 400 / 17px</div></div></div>
+    <div class="type-row"><div class="type-label">Data / mono</div><div><div class="t-data">2.4× GROWTH — Q3 2026</div><div class="type-meta">JetBrains Mono / 500 / 15px, tracked +3%</div></div></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>Grid</h2>
+    <p class="section-desc">1920×1080 canvas. Margins sit at 6.25% sides / 9% top-bottom, leaving a 12-column live area.</p>
+    <div class="frame">
+      <div class="cols"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="margin"></div>
+      <div class="label" style="top:2%;left:6.25%;">margin: 9% / 6.25%</div>
+      <div class="label" style="bottom:2%;left:6.25%;">12-col live area</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>The Walker — stick figure system</h2>
+    <p class="section-desc">One consistent character, built from fixed proportions so every pose looks like it belongs to the same figure. 20 poses cover most narrative beats — pick the one that matches the moment, and stick to one accent color per figure.</p>
+    <div class="construction">
+      <svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="25" y2="70" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="75" y2="70" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="30" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="70" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#FF6B4A"/><circle cx="50" cy="85" r="3" fill="#FF6B4A"/></svg>
+      <ul class="rules">
+        <li><b>Head:</b> circle, 14px radius, always hollow.</li>
+        <li><b>Limbs:</b> single stroke, 6px wide, rounded caps — one straight line per limb, no bent elbows or knees.</li>
+        <li><b>Joints:</b> small filled dots at neck and hip, where all four limbs originate.</li>
+        <li><b>Color:</b> one accent per figure, matched to what it's narrating.</li>
+        <li><b>Props</b> (signs, boxes, phones, desks) are simple rectangles or circles — never more detailed than the figure itself.</li>
+      </ul>
+    </div>
+    <div class="figures">
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="20" y2="45" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="80" y2="45" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#FF6B4A"/><circle cx="50" cy="85" r="3" fill="#FF6B4A"/></svg><div class="fig-name">presenting</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="25" y2="70" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="82" y2="30" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="30" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="70" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#FF6B4A"/><circle cx="50" cy="85" r="3" fill="#FF6B4A"/></svg><div class="fig-name">pointing at data</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="52" cy="28" r="14" fill="none" stroke="#6EE7C8" stroke-width="6"/><line x1="50" y1="45" x2="48" y2="80" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="60" x2="25" y2="60" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="60" x2="75" y2="55" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="48" y1="80" x2="30" y2="120" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="48" y1="80" x2="68" y2="110" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="60" r="3" fill="#6EE7C8"/><circle cx="48" cy="80" r="3" fill="#6EE7C8"/></svg><div class="fig-name">walking</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="30" r="14" fill="none" stroke="#FFC857" stroke-width="6"/><line x1="50" y1="44" x2="50" y2="80" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="58" x2="30" y2="72" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="58" x2="70" y2="72" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="25" y2="95" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="75" y2="95" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="58" r="3" fill="#FFC857"/><circle cx="50" cy="80" r="3" fill="#FFC857"/></svg><div class="fig-name">sitting / thinking</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="22" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="36" x2="50" y2="85" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="48" x2="20" y2="30" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="48" x2="80" y2="30" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="30" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="70" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="48" r="3" fill="#FF6B4A"/><circle cx="50" cy="85" r="3" fill="#FF6B4A"/></svg><div class="fig-name">celebrating</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="54" cy="20" r="14" fill="none" stroke="#5EC2FF" stroke-width="6"/><line x1="50" y1="36" x2="46" y2="78" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="72" y2="50" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="22" y2="58" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="78" x2="70" y2="108" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="46" y1="78" x2="20" y2="122" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#5EC2FF"/><circle cx="46" cy="78" r="3" fill="#5EC2FF"/></svg><div class="fig-name">running</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="18" r="14" fill="none" stroke="#B79CFF" stroke-width="6"/><line x1="50" y1="32" x2="50" y2="72" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="45" x2="15" y2="15" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="45" x2="85" y2="15" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="72" x2="30" y2="105" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="72" x2="70" y2="105" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="45" r="3" fill="#B79CFF"/><circle cx="50" cy="72" r="3" fill="#B79CFF"/></svg><div class="fig-name">jumping</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#FF7FB0" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="48" x2="20" y2="50" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="48" x2="85" y2="10" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="48" r="3" fill="#FF7FB0"/><circle cx="50" cy="85" r="3" fill="#FF7FB0"/></svg><div class="fig-name">waving</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><line x1="15" y1="62" x2="85" y2="62" stroke="#2A2F3A" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="25" r="14" fill="none" stroke="#2DD4BF" stroke-width="6"/><line x1="50" y1="39" x2="50" y2="75" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="52" x2="25" y2="58" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="52" x2="75" y2="58" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="38" y2="110" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="62" y2="110" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#2DD4BF"/><circle cx="50" cy="75" r="3" fill="#2DD4BF"/></svg><div class="fig-name">typing at desk</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 150"><rect x="15" y="5" width="70" height="28" fill="none" stroke="#FFC857" stroke-width="4" rx="3"/><circle cx="50" cy="45" r="14" fill="none" stroke="#FFC857" stroke-width="6"/><line x1="50" y1="59" x2="50" y2="105" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="70" x2="35" y2="30" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="70" x2="65" y2="30" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="105" x2="35" y2="140" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="105" x2="65" y2="140" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="70" r="3" fill="#FFC857"/><circle cx="50" cy="105" r="3" fill="#FFC857"/></svg><div class="fig-name">holding a sign</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><line x1="10" y1="128" x2="90" y2="55" stroke="#2A2F3A" stroke-width="3"/><circle cx="62" cy="22" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="57" y1="36" x2="48" y2="72" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="55" y1="50" x2="30" y2="18" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="55" y1="50" x2="78" y2="42" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="48" y1="72" x2="65" y2="102" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="48" y1="72" x2="22" y2="108" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="55" cy="50" r="3" fill="#FF6B4A"/><circle cx="48" cy="72" r="3" fill="#FF6B4A"/></svg><div class="fig-name">climbing</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 130 100"><circle cx="30" cy="28" r="14" fill="none" stroke="#FF7FB0" stroke-width="6"/><line x1="40" y1="34" x2="65" y2="45" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="45" y1="25" x2="15" y2="8" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="45" y1="35" x2="55" y2="5" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="65" y1="45" x2="90" y2="35" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><line x1="65" y1="45" x2="95" y2="62" stroke="#FF7FB0" stroke-width="6" stroke-linecap="round"/><circle cx="45" cy="30" r="3" fill="#FF7FB0"/><circle cx="65" cy="45" r="3" fill="#FF7FB0"/></svg><div class="fig-name">falling</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#C4F24B" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#C4F24B" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="40" x2="18" y2="28" stroke="#C4F24B" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="40" x2="82" y2="28" stroke="#C4F24B" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#C4F24B" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#C4F24B" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="40" r="3" fill="#C4F24B"/><circle cx="50" cy="85" r="3" fill="#C4F24B"/></svg><div class="fig-name">shrugging</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="20" r="14" fill="none" stroke="#5EC2FF" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="45" x2="78" y2="45" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="45" x2="22" y2="45" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#5EC2FF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="45" r="3" fill="#5EC2FF"/><circle cx="50" cy="85" r="3" fill="#5EC2FF"/></svg><div class="fig-name">arms crossed</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><rect x="30" y="48" width="40" height="26" fill="none" stroke="#FF6B4A" stroke-width="4" rx="3"/><circle cx="50" cy="20" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="52" x2="30" y2="60" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="52" x2="70" y2="60" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="52" r="3" fill="#FF6B4A"/><circle cx="50" cy="85" r="3" fill="#FF6B4A"/></svg><div class="fig-name">carrying a box</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><rect x="32" y="52" width="36" height="16" fill="none" stroke="#B79CFF" stroke-width="4" rx="2"/><circle cx="50" cy="25" r="14" fill="none" stroke="#B79CFF" stroke-width="6"/><line x1="50" y1="39" x2="50" y2="80" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="55" x2="32" y2="60" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="55" x2="68" y2="60" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="38" y2="110" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="62" y2="110" stroke="#B79CFF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="55" r="3" fill="#B79CFF"/><circle cx="50" cy="80" r="3" fill="#B79CFF"/></svg><div class="fig-name">reading</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="68" cy="12" r="4" fill="#FFC857"/><circle cx="50" cy="20" r="14" fill="none" stroke="#FFC857" stroke-width="6"/><line x1="50" y1="34" x2="50" y2="85" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="40" x2="65" y2="15" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="48" x2="30" y2="60" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="35" y2="122" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="85" x2="65" y2="122" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="44" r="3" fill="#FFC857"/><circle cx="50" cy="85" r="3" fill="#FFC857"/></svg><div class="fig-name">phone call</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="15" r="14" fill="none" stroke="#6EE7C8" stroke-width="6"/><line x1="50" y1="29" x2="50" y2="75" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="40" x2="15" y2="5" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="40" x2="85" y2="5" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="35" y2="115" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="65" y2="115" stroke="#6EE7C8" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="40" r="3" fill="#6EE7C8"/><circle cx="50" cy="75" r="3" fill="#6EE7C8"/></svg><div class="fig-name">stretching</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="55" r="14" fill="none" stroke="#2DD4BF" stroke-width="6"/><line x1="50" y1="69" x2="50" y2="95" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="25" y2="85" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="80" x2="75" y2="80" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="95" x2="30" y2="125" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="95" x2="70" y2="110" stroke="#2DD4BF" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="80" r="3" fill="#2DD4BF"/><circle cx="50" cy="95" r="3" fill="#2DD4BF"/></svg><div class="fig-name">kneeling / inspecting</div></div>
+
+      <div class="fig-card"><svg viewBox="0 0 100 130"><circle cx="50" cy="18" r="14" fill="none" stroke="#FF6B4A" stroke-width="6"/><line x1="50" y1="32" x2="50" y2="75" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="42" x2="10" y2="25" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="42" x2="90" y2="25" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="50" y2="110" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="75" x2="75" y2="95" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="42" r="3" fill="#FF6B4A"/><circle cx="50" cy="75" r="3" fill="#FF6B4A"/></svg><div class="fig-name">balancing</div></div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>Charts</h2>
+    <p class="section-desc">Thin strokes, rounded line caps, no gridlines. A Walker can stand at the end of a line or beside a bar to narrate what the audience is looking at.</p>
+    <div class="chart-example">
+      <svg viewBox="0 0 640 220" width="100%">
+        <line x1="0" y1="190" x2="640" y2="190" stroke="#2A2F3A" stroke-width="1"/>
+        <polyline points="10,160 110,150 210,130 310,145 410,90 510,60 590,35" fill="none" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="10,175 110,172 210,168 310,158 410,150 510,140 590,128" fill="none" stroke="#6EE7C8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="590" cy="35" r="5" fill="#FF6B4A"/>
+        <g transform="translate(596,-45)">
+          <circle cx="30" cy="20" r="10" fill="none" stroke="#FF6B4A" stroke-width="4.5"/>
+          <line x1="30" y1="29" x2="30" y2="55" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="30" y1="38" x2="14" y2="35" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="30" y1="38" x2="46" y2="45" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="30" y1="55" x2="18" y2="80" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="30" y1="55" x2="42" y2="80" stroke="#FF6B4A" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        <text x="10" y="212" font-family="JetBrains Mono" font-size="11" fill="#8B8F9C">2022</text>
+        <text x="580" y="212" font-family="JetBrains Mono" font-size="11" fill="#8B8F9C">2026</text>
+      </svg>
+      <p class="chart-caption">Line weight 3px · rounded caps · Walker marks the current data point, never the whole series</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section>
+    <h2>Slide templates</h2>
+    <p class="section-desc">Seven layouts cover a full talk, sharing the same margins and eyebrow-label convention.</p>
+    <div class="templates">
+
+      <div class="tpl">
+        <div class="tpl-canvas">
+          <div class="tpl-eyebrow">Keynote — 2026</div>
+          <div style="position:absolute;top:38%;left:6%;right:6%;">
+            <div class="tpl-headline" style="font-size:34px;">The talk title<br>goes here</div>
+            <div class="tpl-body" style="font-size:13px;margin-top:10px;">Speaker name · Company</div>
+          </div>
+        </div>
+        <div class="tpl-name">Title</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas" style="display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <div class="tpl-eyebrow" style="position:static;">Part 01</div>
+            <div class="tpl-headline" style="font-size:28px;margin-top:8px;">Section title</div>
+          </div>
+        </div>
+        <div class="tpl-name">Section divider</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas">
+          <div class="tpl-eyebrow">Context</div>
+          <div class="tpl-headline" style="font-size:22px;margin-top:6px;">Three things<br>that matter</div>
+          <div style="margin-top:14px;font-size:11px;color:#8B8F9C;line-height:2;">— First point sits here<br>— Second point sits here<br>— Third point sits here</div>
+        </div>
+        <div class="tpl-name">Content / bullets</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas">
+          <div class="tpl-eyebrow">Data</div>
+          <div class="tpl-headline" style="font-size:20px;margin-top:6px;">Growth by quarter</div>
+          <svg viewBox="0 0 300 90" style="position:absolute;bottom:16%;left:6%;right:6%;width:88%;">
+            <polyline points="0,70 60,60 120,55 180,35 240,20 296,8" fill="none" stroke="#FF6B4A" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="296" cy="8" r="4" fill="#FF6B4A"/>
+          </svg>
+        </div>
+        <div class="tpl-name">Data + chart</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas" style="display:flex;align-items:center;">
+          <div>
+            <div class="t-data" style="font-size:40px;color:#6EE7C8;">2.4×</div>
+            <div class="tpl-body" style="font-size:12px;margin-top:6px;max-width:70%;">the growth rate we saw after shipping the change</div>
+          </div>
+        </div>
+        <div class="tpl-name">Big number</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas" style="display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;">
+          <div><div class="tpl-eyebrow" style="position:static;">Before</div><div class="tpl-body" style="font-size:11px;margin-top:8px;">Old approach description</div></div>
+          <div><div class="tpl-eyebrow" style="position:static;color:#6EE7C8;">After</div><div class="tpl-body" style="font-size:11px;margin-top:8px;">New approach description</div></div>
+        </div>
+        <div class="tpl-name">Comparison</div>
+      </div>
+
+      <div class="tpl">
+        <div class="tpl-canvas" style="display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;">
+            <div class="tpl-headline" style="font-size:26px;">Thank you</div>
+            <div class="tpl-body" style="font-size:11px;margin-top:8px;">@handle · email@company.com</div>
+          </div>
+        </div>
+        <div class="tpl-name">Closing</div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
